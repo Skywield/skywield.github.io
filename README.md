@@ -1,3 +1,3 @@
-# Skywield Games
+# Skywield Studios
 
-Studio website for [Skywield Games](https://skywield.github.io/).
+Studio website for [Skywield Studios](https://skywield.github.io/).
