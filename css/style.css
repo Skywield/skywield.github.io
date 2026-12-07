@@ -519,6 +519,50 @@ a:hover { color: var(--cyan-2); }
   color: var(--muted);
 }
 .form-note.ok { color: var(--ok); }
+.form-note.err { color: #e8a0a0; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.ml-form-embedSubmit {
+  display: flex;
+  align-items: flex-end;
+}
+.ml-form-embedSubmitLoad {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid rgba(26, 20, 8, 0.28);
+  border-top-color: #1a1408;
+  border-radius: 50%;
+  animation: signup-spin 0.8s linear infinite;
+}
+@keyframes signup-spin {
+  to { transform: rotate(360deg); }
+}
+.signup-recaptcha {
+  margin-top: 0.95rem;
+}
+.signup-recaptcha.ml-error .g-recaptcha,
+.field.ml-error input {
+  border-color: #e8a0a0;
+}
+.field.ml-error input {
+  outline: none;
+}
+.signup-recaptcha.ml-error .g-recaptcha {
+  outline: 1px solid #e8a0a0;
+  outline-offset: 4px;
+}
+.signup-panel .row-success .form-note {
+  margin-top: 0;
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -802,6 +846,7 @@ a:hover { color: var(--cyan-2); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .game-card { transition: none; }
+  .ml-form-embedSubmitLoad { animation: none; }
 }
 
 .game-card-media .concept {

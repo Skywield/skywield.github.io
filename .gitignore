@@ -7,3 +7,6 @@ __pycache__/
 .env
 .idea/
 .vscode/
+
+# MailerLite raw embed (kept outside the published site)
+mailerlite-embed.html
