@@ -53,4 +53,30 @@
       }, 50);
     });
   }
+
+  // Make sure links to a section (#news, #signup, #contact, ...) land on it,
+  // including when the link points at the page that is already open.
+  function scrollToHash(hash, smooth) {
+    if (!hash || hash.length < 2) return;
+    var target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+    if (!target) return;
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest('a[href*="#"]') : null;
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var url;
+    try { url = new URL(link.href, location.href); } catch (e) { return; }
+    if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+    if (url.hash === location.hash) {
+      event.preventDefault();
+      scrollToHash(url.hash, true);
+    } else {
+      window.setTimeout(function () { scrollToHash(url.hash, false); }, 0);
+    }
+  });
+  window.addEventListener("load", function () {
+    if (location.hash) window.setTimeout(function () { scrollToHash(location.hash, false); }, 0);
+  });
 })();
